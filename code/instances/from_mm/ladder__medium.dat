@@ -1,0 +1,91 @@
+# Converted from OPL/CP instance 'medium' by opl_to_algo.py
+# Source schema: 36.mod. Boxes: 14 (pickup supply).
+# NOTE: 5 box(es) routed over non-R arcs (R connectivity gap); node totals preserved.
+
+[META]
+name             = ladder__medium
+n_pickup         = 4
+n_delivery       = 4
+n_box_types      = 3
+n_vehicle_types  = 2
+T_pickup_max     = 120.0
+T_delivery_max   = 240.0
+tau              = 10.0
+speed            = 1.0
+
+[DEPOT]
+0   0.0   0.0   0.0   0.0   240.0
+
+[PICKUP_NODES]
+1   0.0   0.0   5.0   16.0   76.0
+2   0.0   0.0   5.0   35.0   95.0
+3   0.0   0.0   5.0   14.0   74.0
+4   0.0   0.0   5.0   12.0   72.0
+
+[DELIVERY_NODES]
+5   0.0   0.0   5.0   150.0   230.0
+6   0.0   0.0   5.0   154.0   234.0
+7   0.0   0.0   5.0   155.0   235.0
+8   0.0   0.0   5.0   150.0   230.0
+
+[BOX_TYPES]
+# id  L  W  H  weight  fragile
+1   100.0   60.0   60.0   1.0   0
+2   80.0   50.0   60.0   1.0   1
+3   70.0   40.0   50.0   1.0   0
+
+[R_MATRIX]
+# pickup  delivery  btype  count
+1   6   1   1
+2   8   1   1
+3   8   1   1
+4   8   1   1
+1   8   1   2
+1   6   2   1
+1   7   2   1
+1   5   2   1
+4   5   2   1
+2   7   3   1
+2   8   3   1
+4   8   3   1
+4   6   3   1
+
+[VEHICLE_TYPES]
+# id  L_int  W_int  H_int  Q  f_cost  v_cost
+1   300.0   187.0   193.0   1000000000.0   120.0   1.0
+2   217.0   171.0   155.0   1000000000.0   100.0   1.0
+
+[FLEET]
+# stage  vtype  count
+pickup      1   1
+pickup      2   1
+delivery    1   1
+delivery    2   1
+
+[DISTANCE_MATRIX_PICKUP]
+   0   34   45   58   17
+   34   0   71   45   49
+   45   71   0   103   45
+   58   45   103   0   64
+   17   49   45   64   0
+
+[TIME_MATRIX_PICKUP]
+   0   34   45   58   17
+   34   0   71   45   49
+   45   71   0   103   45
+   58   45   103   0   64
+   17   49   45   64   0
+
+[DISTANCE_MATRIX_DELIVERY]
+   0   24   55   81   47
+   24   0   72   89   30
+   55   72   0   40   100
+   81   89   40   0   120
+   47   30   100   120   0
+
+[TIME_MATRIX_DELIVERY]
+   0   24   55   81   47
+   24   0   72   89   30
+   55   72   0   40   100
+   81   89   40   0   120
+   47   30   100   120   0
