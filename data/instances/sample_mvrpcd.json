@@ -1,0 +1,66 @@
+{
+  "name": "sample_mvrpcd",
+  "depot_id": 0,
+  "cross_dock_id": 1,
+  "nodes": [
+    { "id": 0, "type": "depot", "x": 0.0, "y": 0.0, "name": "Depot" },
+    { "id": 1, "type": "cross_dock", "x": 50.0, "y": 50.0, "name": "CD" },
+    { "id": 2, "type": "supplier", "x": 10.0, "y": 80.0, "name": "S1" },
+    { "id": 3, "type": "supplier", "x": 20.0, "y": 20.0, "name": "S2" },
+    { "id": 4, "type": "customer", "x": 90.0, "y": 70.0, "name": "C1" },
+    { "id": 5, "type": "customer", "x": 80.0, "y": 10.0, "name": "C2" }
+  ],
+  "vehicles": [
+    {
+      "id": 0,
+      "length": 20.0,
+      "width": 10.0,
+      "height": 10.0,
+      "max_weight": 1000.0,
+      "role": "pickup"
+    },
+    {
+      "id": 1,
+      "length": 20.0,
+      "width": 10.0,
+      "height": 10.0,
+      "max_weight": 1000.0,
+      "role": "delivery"
+    }
+  ],
+  "items": [
+    {
+      "id": 0,
+      "length": 4.0,
+      "width": 3.0,
+      "height": 2.0,
+      "weight": 50.0,
+      "fragile": false,
+      "stackable": true,
+      "supplier_id": 2,
+      "customer_id": 4
+    },
+    {
+      "id": 1,
+      "length": 5.0,
+      "width": 4.0,
+      "height": 3.0,
+      "weight": 80.0,
+      "fragile": true,
+      "stackable": false,
+      "supplier_id": 3,
+      "customer_id": 5
+    },
+    {
+      "id": 2,
+      "length": 3.0,
+      "width": 3.0,
+      "height": 3.0,
+      "weight": 40.0,
+      "fragile": false,
+      "stackable": true,
+      "supplier_id": 2,
+      "customer_id": 5
+    }
+  ]
+}
