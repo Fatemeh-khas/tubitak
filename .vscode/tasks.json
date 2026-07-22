@@ -1,0 +1,111 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CMake: configure (code Debug)",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "-S",
+        "${workspaceFolder}/code",
+        "-B",
+        "${workspaceFolder}/code/build",
+        "-G",
+        "MinGW Makefiles",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe",
+        "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/code"
+      },
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "CMake: build (code)",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "${workspaceFolder}/code/build",
+        "-j"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/code",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": ["$gcc"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "dependsOn": ["CMake: configure (code Debug)"]
+    },
+    {
+      "label": "CMake: build phase1_test",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "${workspaceFolder}/code/build",
+        "--target",
+        "phase1_test",
+        "-j"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/code",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": ["$gcc"],
+      "group": "build",
+      "dependsOn": ["CMake: configure (code Debug)"]
+    },
+    {
+      "label": "CMake: build phase9_test",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "${workspaceFolder}/code/build",
+        "--target",
+        "phase9_test",
+        "-j"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/code",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": ["$gcc"],
+      "group": "build",
+      "dependsOn": ["CMake: configure (code Debug)"]
+    },
+    {
+      "label": "CMake: build experiment_driver",
+      "type": "shell",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "${workspaceFolder}/code/build",
+        "--target",
+        "experiment_driver",
+        "-j"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/code",
+        "env": {
+          "PATH": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}"
+        }
+      },
+      "problemMatcher": ["$gcc"],
+      "group": "build",
+      "dependsOn": ["CMake: configure (code Debug)"]
+    }
+  ]
+}

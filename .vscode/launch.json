@@ -1,0 +1,109 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug phase1_test (p01)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/code/build/phase1_test.exe",
+      "args": ["${workspaceFolder}/code/instances/p01.dat"],
+      "cwd": "${workspaceFolder}/code",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}"
+        }
+      ],
+      "MIMode": "gdb",
+      "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ],
+      "preLaunchTask": "CMake: build phase1_test",
+      "stopAtEntry": false,
+      "externalConsole": false
+    },
+    {
+      "name": "Debug phase9_test",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/code/build/phase9_test.exe",
+      "args": ["${workspaceFolder}/code/instances"],
+      "cwd": "${workspaceFolder}/code",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}"
+        }
+      ],
+      "MIMode": "gdb",
+      "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ],
+      "preLaunchTask": "CMake: build phase9_test",
+      "stopAtEntry": false,
+      "externalConsole": false
+    },
+    {
+      "name": "Debug experiment_driver",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/code/build/experiment_driver.exe",
+      "args": ["${workspaceFolder}/code/instances/p01.dat"],
+      "cwd": "${workspaceFolder}/code",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}"
+        }
+      ],
+      "MIMode": "gdb",
+      "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ],
+      "preLaunchTask": "CMake: build experiment_driver",
+      "stopAtEntry": false,
+      "externalConsole": false
+    },
+    {
+      "name": "Debug loading_mode_demo (paper32)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/code/build/loading_mode_demo.exe",
+      "args": ["${workspaceFolder}/code/instances/paper32.dat"],
+      "cwd": "${workspaceFolder}/code",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}"
+        }
+      ],
+      "MIMode": "gdb",
+      "miDebuggerPath": "C:/msys64/ucrt64/bin/gdb.exe",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ],
+      "preLaunchTask": "CMake: build (code)",
+      "stopAtEntry": false,
+      "externalConsole": false
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+# Converted from OPL/CP instance 'ladder_n5_s1' by opl_to_algo.py
+# Source schema: 36.mod. Boxes: 8 (pickup supply).
+# NOTE: 3 box(es) routed over non-R arcs (R connectivity gap); node totals preserved.
+
+[META]
+name             = size_ladder__ladder_n5_s1
+n_pickup         = 5
+n_delivery       = 5
+n_box_types      = 2
+n_vehicle_types  = 2
+T_pickup_max     = 120.0
+T_delivery_max   = 240.0
+tau              = 10.0
+speed            = 1.0
+
+[DEPOT]
+0   0.0   0.0   0.0   0.0   240.0
+
+[PICKUP_NODES]
+1   0.0   0.0   5.0   24.0   94.0
+2   0.0   0.0   5.0   27.0   97.0
+3   0.0   0.0   5.0   38.0   108.0
+4   0.0   0.0   5.0   48.0   118.0
+5   0.0   0.0   5.0   49.0   119.0
+
+[DELIVERY_NODES]
+6   0.0   0.0   5.0   120.0   210.0
+7   0.0   0.0   5.0   142.0   232.0
+8   0.0   0.0   5.0   134.0   224.0
+9   0.0   0.0   5.0   128.0   218.0
+10   0.0   0.0   5.0   143.0   233.0
+
+[BOX_TYPES]
+# id  L  W  H  weight  fragile
+1   100.0   60.0   60.0   1.0   0
+2   80.0   50.0   60.0   1.0   1
+
+[R_MATRIX]
+# pickup  delivery  btype  count
+1   9   1   1
+2   7   1   1
+4   6   1   1
+3   10   1   1
+5   8   2   1
+5   10   2   1
+3   7   2   2
+
+[VEHICLE_TYPES]
+# id  L_int  W_int  H_int  Q  f_cost  v_cost
+1   217.0   171.0   155.0   1000000000.0   100.0   1.0
+2   170.0   110.0   120.0   1000000000.0   100.0   1.0
+
+[FLEET]
+# stage  vtype  count
+pickup      1   1
+pickup      2   1
+delivery    1   1
+delivery    2   1
+
+[DISTANCE_MATRIX_PICKUP]
+   0   45   64   64   53   37
+   45   0   96   102   59   52
+   64   96   0   95   116   45
+   64   102   95   0   65   95
+   53   59   116   65   0   88
+   37   52   45   95   88   0
+
+[TIME_MATRIX_PICKUP]
+   0   45   64   64   53   37
+   45   0   96   102   59   52
+   64   96   0   95   116   45
+   64   102   95   0   65   95
+   53   59   116   65   0   88
+   37   52   45   95   88   0
+
+[DISTANCE_MATRIX_DELIVERY]
+   0   3   26   52   48   79
+   3   0   29   55   45   76
+   26   29   0   28   72   104
+   52   55   28   0   95   131
+   48   45   72   95   0   53
+   79   76   104   131   53   0
+
+[TIME_MATRIX_DELIVERY]
+   0   3   26   52   48   79
+   3   0   29   55   45   76
+   26   29   0   28   72   104
+   52   55   28   0   95   131
+   48   45   72   95   0   53
+   79   76   104   131   53   0

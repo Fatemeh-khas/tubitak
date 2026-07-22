@@ -1,0 +1,14 @@
+New large random 3L-MVRPCD instances — generation & solve summary
+(Solver: ACO-ALNS / EP-FFD, this Linux build. Single run per instance.)
+
+Instance  Nodes(P+D)  Boxes  Veh.used  Init Z     Best Z     Improv.   Iters   Time(s)  Feasible
+p04       100 (50+50)   66      8       1489.82    1489.66    0.2%        21      26.1     yes
+p05       200(100+100) 135     62      15531.94   13007.40   16.3%      6004      33.0     yes
+p06       300(150+150) 208    114      33483.57   27969.70   16.5%     14907      34.0     yes
+
+Notes:
+- Instances are randomly generated (coordinates, R-matrix, box/vehicle assignment);
+  no exact (CPLEX) optimum exists for them, so "Best Z" is the best feasible objective
+  found by the heuristic within the wall-clock budget.
+- Construction = Savings (Clarke-Wright) + EP-FFD loading; refinement = ACO-ALNS.
+- All solutions are fully feasible (coverage + time windows + cross-dock sync + 3D loading).

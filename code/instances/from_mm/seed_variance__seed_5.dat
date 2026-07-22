@@ -1,0 +1,75 @@
+# Converted from OPL/CP instance 'seed_5' by opl_to_algo.py
+# Source schema: 36.mod. Boxes: 7 (pickup supply).
+# NOTE: 3 box(es) routed over non-R arcs (R connectivity gap); node totals preserved.
+
+[META]
+name             = seed_variance__seed_5
+n_pickup         = 3
+n_delivery       = 3
+n_box_types      = 2
+n_vehicle_types  = 2
+T_pickup_max     = 120.0
+T_delivery_max   = 240.0
+tau              = 10.0
+speed            = 1.0
+
+[DEPOT]
+0   0.0   0.0   0.0   0.0   240.0
+
+[PICKUP_NODES]
+1   0.0   0.0   5.0   1.0   71.0
+2   0.0   0.0   5.0   29.0   99.0
+3   0.0   0.0   5.0   49.0   119.0
+
+[DELIVERY_NODES]
+4   0.0   0.0   5.0   150.0   240.0
+5   0.0   0.0   5.0   127.0   217.0
+6   0.0   0.0   5.0   140.0   230.0
+
+[BOX_TYPES]
+# id  L  W  H  weight  fragile
+1   100.0   60.0   60.0   1.0   0
+2   80.0   50.0   60.0   1.0   1
+
+[R_MATRIX]
+# pickup  delivery  btype  count
+2   5   1   1
+1   4   2   2
+3   4   2   1
+2   6   2   3
+
+[VEHICLE_TYPES]
+# id  L_int  W_int  H_int  Q  f_cost  v_cost
+1   217.0   171.0   155.0   1000000000.0   100.0   1.0
+2   170.0   110.0   120.0   1000000000.0   100.0   1.0
+
+[FLEET]
+# stage  vtype  count
+pickup      1   1
+pickup      2   1
+delivery    1   1
+delivery    2   1
+
+[DISTANCE_MATRIX_PICKUP]
+   0   34   37   50
+   34   0   20   60
+   37   20   0   44
+   50   60   44   0
+
+[TIME_MATRIX_PICKUP]
+   0   34   37   50
+   34   0   20   60
+   37   20   0   44
+   50   60   44   0
+
+[DISTANCE_MATRIX_DELIVERY]
+   0   76   41   58
+   76   0   35   40
+   41   35   0   29
+   58   40   29   0
+
+[TIME_MATRIX_DELIVERY]
+   0   76   41   58
+   76   0   35   40
+   41   35   0   29
+   58   40   29   0

@@ -1,0 +1,167 @@
+# =============================================================================
+# paper32.dat — HepsiJet small case study from Cebeci & Samanlioglu (2024)
+#                "A Mathematical Model for the 3L-MVRPCD Problem"
+#
+# Based on Tables 1-9 of the paper. The R-matrix routing (which pickup feeds
+# which delivery) is NOT given explicitly in the paper; only per-node total
+# supply and demand are. The R-matrix below is a REASONABLE GUESS that
+# preserves all node totals — replace with the actual matching if available.
+#
+# Distances and times come from the paper's OpenRouteService matrices
+# (Tables 2-5), embedded as [DISTANCE_MATRIX_*] / [TIME_MATRIX_*] sections.
+# Coordinates are kept as documentation (lat, lon).
+#
+# CPLEX optimum (paper, 110 min runtime): Z* = 1293
+#   pickup routes : V1 X-C-E-X (98 min), V2 X-A-F-X (98), V3 X-B-X (115),
+#                   V4 X-D-X (82)
+#   delivery routes: V2 X-C'-B'-X (215), V3 X-F'-E'-X (240), V4 X-D'-A'-X (240)
+#   Used: 4 pickup + 3 delivery = 7 vehicles
+# =============================================================================
+
+[META]
+name             = paper32
+n_pickup         = 6
+n_delivery       = 6
+n_box_types      = 2
+n_vehicle_types  = 2
+T_pickup_max     = 120.0
+T_delivery_max   = 240.0
+tau              = 10.0
+speed            = 1.0          # ignored: explicit time matrices override
+
+# -----------------------------------------------------------------------------
+# Nodes — coordinates kept for documentation but distance/time use explicit
+# matrices below. Service time gp = gd = 5 minutes (paper Table 9).
+# -----------------------------------------------------------------------------
+[DEPOT]
+# id    lat            lon            svc   a     b
+0       41.081209      28.953449      0.0   0.0   240.0
+
+[PICKUP_NODES]
+# id    lat            lon            svc   a     b
+1       40.943480      29.134551      5.0   0.0    60.0    # A
+2       40.913525      29.301764      5.0   60.0  120.0    # B
+3       41.009989      28.669015      5.0   0.0    60.0    # C
+4       40.978255      28.882903      5.0   0.0   120.0    # D
+5       41.061553      28.795557      5.0   60.0  120.0    # E
+6       41.032815      29.232051      5.0   0.0   120.0    # F
+
+[DELIVERY_NODES]
+# id    lat            lon            svc   a       b
+7       41.047934      28.670156      5.0   120.0  180.0   # A'
+8       40.987063      29.088689      5.0   120.0  240.0   # B'
+9       41.001728      29.233094      5.0    90.0  180.0   # C'
+10      41.164802      28.621454      5.0    90.0  150.0   # D'
+11      41.069084      28.863472      5.0   120.0  240.0   # E'
+12      41.078448      28.264983      5.0   120.0  180.0   # F'
+
+# -----------------------------------------------------------------------------
+# Box types (paper §4)
+#   Type 1: 140 x 70 x 70 cm = 1.40 x 0.70 x 0.70 m, non-fragile, 11 units
+#   Type 2: 120 x 60 x 70 cm = 1.20 x 0.60 x 0.70 m, FRAGILE,    7 units
+# Weights are not specified by the paper (model is volume-based). We use 1.0
+# as a placeholder; vehicle Q is set high so weight never binds.
+# -----------------------------------------------------------------------------
+[BOX_TYPES]
+# id     L      W      H      weight  fragile
+1        1.40   0.70   0.70   1.0     0
+2        1.20   0.60   0.70   1.0     1
+
+# -----------------------------------------------------------------------------
+# R-matrix (pickup -> delivery, box type, count)
+#
+# Paper-given supply/demand totals:
+#   Supply:  A(5,0), B(0,3), C(4,1), D(0,1), E(2,0), F(0,2)
+#   Demand:  A'(2,0), B'(2,3), C'(2,1), D'(2,1), E'(3,0), F'(0,2)
+#
+# Type-2 has natural mirror matching (each node's supply equals its
+# corresponding letter's demand).
+# Type-1 is split below to match all per-node totals; this is a guess.
+# -----------------------------------------------------------------------------
+[R_MATRIX]
+# pickup  delivery  btype  count
+# Type 1 (non-fragile):
+1         7         1      2          # A -> A'
+1         8         1      2          # A -> B'
+1         10        1      1          # A -> D'
+3         9         1      2          # C -> C'
+3         11        1      2          # C -> E'
+5         10        1      1          # E -> D'
+5         11        1      1          # E -> E'
+# Type 2 (fragile, mirror matching):
+2         8         2      3          # B -> B'
+3         9         2      1          # C -> C'
+4         10        2      1          # D -> D'
+6         12        2      2          # F -> F'
+
+# -----------------------------------------------------------------------------
+# Vehicles (paper Table 6)
+#   Type 1: 370 x 187 x 193 cm  (large, type "Lp1/Wp1/Hp1")
+#   Type 2: 217 x 171 x 155 cm  (small, type "Lp3/Wp3/Hp3")
+#
+# Paper: 2 of each type per stage (4 pickup + 4 delivery, total 8).
+# Costs from Table 9: B_v = 1 (variable per unit dist), F_v = 100 (fixed).
+# Weight capacity (Q) set high since paper's model is volume-based.
+# -----------------------------------------------------------------------------
+[VEHICLE_TYPES]
+# id  L_int   W_int   H_int   Q       f_cost  v_cost
+1     3.70    1.87    1.93    100.0   100.0   1.0
+2     2.17    1.71    1.55    100.0   100.0   1.0
+
+[FLEET]
+# stage     vtype   count
+pickup      1       2
+pickup      2       2
+delivery    1       2
+delivery    2       2
+
+# -----------------------------------------------------------------------------
+# Distance & time matrices (km / minutes) — paper Tables 2-5, exactly.
+# Indexing for pickup:    0=X (depot),  1=A, 2=B, 3=C, 4=D, 5=E, 6=F
+# Indexing for delivery:  0=X (depot),  1=A', 2=B', 3=C', 4=D', 5=E', 6=F'
+# Note: matrices are asymmetric (real-road distances).
+# -----------------------------------------------------------------------------
+[DISTANCE_MATRIX_PICKUP]
+# from\to    X     A     B     C     D     E     F
+#  X
+   0        34    49    35    16    21    34
+#  A
+  36         0    27    64    27    49    18
+#  B
+  51        28     0    79    49    65    23
+#  C
+  34        64    79     0    24    18    64
+#  D
+  17        26    47    23     0    16    37
+#  E
+  17        47    62    20    17     0    47
+#  F
+  35        18    23    63    38    49     0
+
+[TIME_MATRIX_PICKUP]
+   0        28    36    33    25    22    27
+  31         0    22    49    30    38    19
+  40        22     0    58    43    47    23
+  34        51    60     0    30    25    50
+  26        30    43    29     0    22    40
+  19        36    44    23    21     0    35
+  31        20    25    49    38    38     0
+
+[DISTANCE_MATRIX_DELIVERY]
+# from\to    X     A'    B'    C'    D'    E'    F'
+   0        30    29    34    45    19    71
+  29         0    54    59    16    19    46
+  19        54     0    18    69    43    95
+  36        60    18     0    74    48   100
+  38        15    63    68     0    33    49
+  11        20    36    41    34     0    60
+  71        46    96   101    49    61     0
+
+[TIME_MATRIX_DELIVERY]
+   0        27    22    28    40    20    50
+  27         0    38    44    20    16    36
+  25        40     0    19    53    33    62
+  33        45    17     0    58    38    68
+  40        18    51    57     0    30    40
+  12        20    23    29    32     0    42
+  52        36    63    69    40    41     0

@@ -1,0 +1,101 @@
+# Converted from OPL/CP instance '43' by opl_to_algo.py
+# Source schema: 36.mod. Boxes: 24 (pickup supply).
+# NOTE: 2 box(es) routed over non-R arcs (R connectivity gap); node totals preserved.
+
+[META]
+name             = 43
+n_pickup         = 6
+n_delivery       = 6
+n_box_types      = 2
+n_vehicle_types  = 2
+T_pickup_max     = 120.0
+T_delivery_max   = 240.0
+tau              = 10.0
+speed            = 1.0
+
+[DEPOT]
+0   0.0   0.0   0.0   0.0   240.0
+
+[PICKUP_NODES]
+1   0.0   0.0   5.0   0.0   60.0
+2   0.0   0.0   5.0   60.0   120.0
+3   0.0   0.0   5.0   0.0   60.0
+4   0.0   0.0   5.0   0.0   120.0
+5   0.0   0.0   5.0   60.0   120.0
+6   0.0   0.0   5.0   0.0   120.0
+
+[DELIVERY_NODES]
+7   0.0   0.0   5.0   120.0   180.0
+8   0.0   0.0   5.0   120.0   240.0
+9   0.0   0.0   5.0   90.0   180.0
+10   0.0   0.0   5.0   90.0   150.0
+11   0.0   0.0   5.0   120.0   250.0
+12   0.0   0.0   5.0   120.0   180.0
+
+[BOX_TYPES]
+# id  L  W  H  weight  fragile
+1   140.0   70.0   70.0   1.0   0
+2   120.0   60.0   70.0   1.0   1
+
+[R_MATRIX]
+# pickup  delivery  btype  count
+1   7   1   5
+2   8   1   2
+3   9   1   2
+3   10   1   2
+5   11   1   2
+6   12   1   2
+4   11   1   1
+2   8   2   3
+3   8   2   1
+4   10   2   1
+6   12   2   2
+5   9   2   1
+
+[VEHICLE_TYPES]
+# id  L_int  W_int  H_int  Q  f_cost  v_cost
+1   370.0   187.0   193.0   1000000000.0   100.0   1.0
+2   217.0   171.0   155.0   1000000000.0   100.0   1.0
+
+[FLEET]
+# stage  vtype  count
+pickup      1   2
+pickup      2   2
+delivery    1   2
+delivery    2   2
+
+[DISTANCE_MATRIX_PICKUP]
+   0   34   49   35   16   21   34
+   36   0   27   64   27   49   18
+   51   28   0   79   49   65   23
+   34   64   79   0   24   18   64
+   17   26   47   23   0   16   37
+   17   47   62   20   17   0   47
+   35   18   23   63   38   49   0
+
+[TIME_MATRIX_PICKUP]
+   0   28   36   33   25   22   27
+   31   0   22   49   30   38   19
+   40   22   0   58   43   47   23
+   34   51   60   0   30   25   50
+   26   30   43   29   0   22   40
+   19   36   44   23   21   0   35
+   31   20   25   49   38   38   0
+
+[DISTANCE_MATRIX_DELIVERY]
+   0   30   29   34   45   19   71
+   29   0   54   59   16   19   46
+   19   54   0   18   69   43   95
+   36   60   18   0   74   48   100
+   38   15   63   68   0   33   49
+   11   20   36   41   34   0   60
+   71   46   96   101   49   61   0
+
+[TIME_MATRIX_DELIVERY]
+   0   27   22   28   40   20   50
+   27   0   38   44   20   16   36
+   25   40   0   19   53   33   62
+   33   45   17   0   58   38   68
+   40   18   51   57   0   30   40
+   12   20   23   29   32   0   42
+   52   36   63   69   40   41   0

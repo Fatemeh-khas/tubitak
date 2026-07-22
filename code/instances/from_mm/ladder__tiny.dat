@@ -1,0 +1,63 @@
+# Converted from OPL/CP instance 'tiny' by opl_to_algo.py
+# Source schema: 36.mod. Boxes: 2 (pickup supply).
+
+[META]
+name             = ladder__tiny
+n_pickup         = 2
+n_delivery       = 2
+n_box_types      = 2
+n_vehicle_types  = 1
+T_pickup_max     = 120.0
+T_delivery_max   = 240.0
+tau              = 10.0
+speed            = 1.0
+
+[DEPOT]
+0   0.0   0.0   0.0   0.0   240.0
+
+[PICKUP_NODES]
+1   0.0   0.0   5.0   31.0   111.0
+2   0.0   0.0   5.0   28.0   108.0
+
+[DELIVERY_NODES]
+3   0.0   0.0   5.0   135.0   235.0
+4   0.0   0.0   5.0   140.0   240.0
+
+[BOX_TYPES]
+# id  L  W  H  weight  fragile
+1   100.0   60.0   60.0   1.0   0
+2   80.0   50.0   60.0   1.0   1
+
+[R_MATRIX]
+# pickup  delivery  btype  count
+1   3   1   1
+2   4   2   1
+
+[VEHICLE_TYPES]
+# id  L_int  W_int  H_int  Q  f_cost  v_cost
+1   170.0   110.0   120.0   1000000000.0   100.0   1.0
+
+[FLEET]
+# stage  vtype  count
+pickup      1   1
+delivery    1   1
+
+[DISTANCE_MATRIX_PICKUP]
+   0   45   64
+   45   0   96
+   64   96   0
+
+[TIME_MATRIX_PICKUP]
+   0   45   64
+   45   0   96
+   64   96   0
+
+[DISTANCE_MATRIX_DELIVERY]
+   0   64   53
+   64   0   65
+   53   65   0
+
+[TIME_MATRIX_DELIVERY]
+   0   64   53
+   64   0   65
+   53   65   0
